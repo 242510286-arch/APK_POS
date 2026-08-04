@@ -81,7 +81,11 @@
 </div>
 
 <button class="btn btn-success mt-3" type="submit">Simpan</button>
+<<<<<<< HEAD
 <a href="{{ route('admin.produk.index') }}" class="btn btn-secondary mt-3">Kembali</a>
+=======
+<a href="{{ route('produk.index') }}" class="btn btn-secondary mt-3">Kembali</a>
+>>>>>>> 5416f579df75a9e2876c6b243c75f303f353fc36
 
 <script>
     function previewImage(input) {

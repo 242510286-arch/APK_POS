@@ -58,7 +58,11 @@ class ProdukController extends Controller
         $data['nama'] = $dataReq['name'];
         $data['harga_beli'] = $dataReq['purchase_price'];
         $data['harga_jual'] = $dataReq['selling_price'];
+<<<<<<< HEAD
         $data['stok'] = $dataReq['stock'];
+=======
+        $data['stok'] = $dataReq['stock'] ?? true;
+>>>>>>> 5416f579df75a9e2876c6b243c75f303f353fc36
 
         if ($request->hasFile('foto')) {
             $data['foto'] = $request->file('foto')->store('products', 'public');
@@ -66,8 +70,12 @@ class ProdukController extends Controller
 
         Produk::create($data);
 
+<<<<<<< HEAD
         return redirect()->route('admin.produk.index')
     ->with('success', 'Product created successfully.');
+=======
+        return redirect()->route('produk.index')->with('success', 'Product created successfully.');
+>>>>>>> 5416f579df75a9e2876c6b243c75f303f353fc36
     }
 
     /**
@@ -119,8 +127,12 @@ class ProdukController extends Controller
 
         $produk->update($data);
 
+<<<<<<< HEAD
         return redirect()->route('admin.produk.edit', $produk)
     ->with('success', 'Product updated successfully.');
+=======
+        return redirect()->route('produk.edit', $produk->id)->with('success', 'Product updated successfully.');
+>>>>>>> 5416f579df75a9e2876c6b243c75f303f353fc36
     }
 
     /**
@@ -134,7 +146,11 @@ class ProdukController extends Controller
             Storage::disk('public')->delete($produk->foto);
         }
         $produk->delete();
+<<<<<<< HEAD
         return redirect()->route('admin.produk.index')
     ->with('success', 'Product deleted successfully.');
+=======
+        return redirect()->route('produk.index')->with('success', 'Product deleted successfully.');
+>>>>>>> 5416f579df75a9e2876c6b243c75f303f353fc36
     }
 }
